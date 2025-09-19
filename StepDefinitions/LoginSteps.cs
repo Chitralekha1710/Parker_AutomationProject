@@ -1,46 +1,48 @@
+using NUnit.Framework;
+using OpenQA.Selenium;
 using Parker.Drivers;
 using Parker.Pages;
+using Parker.Utils;
 using Reqnroll;
-using NUnit.Framework;
+
 
 namespace Parker.StepDefinitions
 {
-   
-        [Binding]
-        public class LoginSteps
-        {
-            private LoginPage _loginPage = null!;
-            private HomePage _homePage = null!;
+    [Binding]
+    public class LoginSteps
+    {
+        private IWebDriver _driver => DriverFactory.Driver!;
+        private ProductPage _product => new ProductPage(_driver);
+        private LoginPage _login => new LoginPage(_driver);
 
-            [BeforeScenario]
-            public void Setup()
-            {
-                DriverFactory.InitDriver();
-                _loginPage = new LoginPage();
-                _homePage = new HomePage();
-            }
-            [Given("I open the Parker home page")]
-        public void GivenIOpenTheParkerHomePage()
+        [Given(@"I open the Parker homepage")]
+        public void GivenIOpenTheParkerHomepage()
         {
-            var url = Utils.ConfigReader.Get<string>("baseUrl");
-            DriverFactory.Driver!.Navigate().GoToUrl(url);
+            var baseUrl = ConfigReader.Get<string>("baseUrl");
+            DriverFactory.Driver!.Navigate().GoToUrl(baseUrl);
         }
 
-        [When("I login with valid credentials")]
-        public void WhenILoginWithValidCredentials()
+        [When("I navigate to the login page")]
+        public void WhenINavigateToTheLoginPage()
         {
-            _loginPage.ClickSignin();
-            _loginPage.EnterUsername("Chitra");
-            _loginPage.ClickNext();
-            _loginPage.EnterPassword("Testing@1234");
+            _login.ClickSignin();
+        }
+
+        [When("I enter username {string} and password {string}")]
+        public void WhenIEnterUsernameAndPassword(string username, string password)
+        {
+
+        
+            _login.EnterUsername(username);
+            _login.ClickNext();
+            _login.EnterPassword(password);
+        }
+        [Then("I click the Sign In button")]
+        public void ThenIClickTheSignInButton()
+        {
             
+            _login.ClickLogin();
         }
-        [Then("I Click on Sign in")]
-        public void ThenIClickOnSignIn()
-        {
-            _loginPage.ClickLogin();
-        }
-
 
 
     }

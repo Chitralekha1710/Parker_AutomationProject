@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://www.parker.com",
-  "browser": "chrome",
+  "browser": "firefox",
   "timeoutSeconds": 30,
   "headless": false
 }

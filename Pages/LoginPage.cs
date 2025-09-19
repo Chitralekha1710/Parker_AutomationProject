@@ -12,12 +12,8 @@ namespace Parker.Pages
         private By passwordInput = By.Id("okta-signin-password");
         private By loginButton = By.Id("okta-signin-submit");
 
-       
-
-        public void GoTo(string url)
-        {
-            Driver.Navigate().GoToUrl(url);
-        }
+        public LoginPage(IWebDriver driver) : base(driver) { }
+    
         public void ClickSignin() => Driver.FindElement(SigninButton).Click();
         public void EnterUsername(string user) => Driver.FindElement(Username).SendKeys(user);
         public void ClickNext() => Driver.FindElement(Next).Click();

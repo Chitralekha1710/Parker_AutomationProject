@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Parker")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+281829266c63e1550b997b092fd2b20e66d507e7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Parker")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Parker")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

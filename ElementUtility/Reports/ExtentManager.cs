@@ -8,8 +8,7 @@ namespace Parker.Reports
     {
         private static ExtentReports? _extent;
         private static ExtentSparkReporter? _sparkReporter;
-        private static readonly string _reportPath =
-            Path.Combine(AppContext.BaseDirectory, "TestResults", $"Report_{DateTime.Now:yyyyMMdd_HHmmss}.html");
+        private static readonly string _reportPath = Path.Combine(AppContext.BaseDirectory, "TestResults", $"Report_{DateTime.Now:yyyyMMdd_HHmmss}.html");
 
         public static ExtentReports GetExtent()
         {
